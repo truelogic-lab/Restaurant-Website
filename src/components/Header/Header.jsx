@@ -19,6 +19,7 @@ const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'About us', to: '/about' },
   { label: 'Menu', to: '/menu' },
+  { label: 'Plant shop', to: '/plantshop' },
   { label: 'Contact us', to: '/contact' }
 ];
 
@@ -100,7 +101,7 @@ export default function Header() {
 
         <nav className={`nav${open ? ' is-open' : ''}`}>
           <ul>
-            {navLinks.slice(0, 3).map((link) => (
+            {navLinks.slice(0, 4).map((link) => (
               <li key={link.to}>
                 <Link to={link.to} onClick={closeMenus}>
                   {link.label}

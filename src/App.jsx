@@ -16,6 +16,7 @@ import ContactPage from './pages/ContactPage';
 import SearchPage from './pages/SearchPage';
 import AboutPage from './pages/AboutPage';
 import MenuPage from './pages/MenuPage';
+import PlantshopPage from './pages/PlantshopPage';
 
 function HomePage() {
   return (
@@ -39,6 +40,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/menu" element={<MenuPage />} />
+          <Route path="/plantshop" element={<PlantshopPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/reserve" element={<ReservationPage />} />
           <Route path="/book" element={<BookTablePage />} />
