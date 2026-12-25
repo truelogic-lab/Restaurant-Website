@@ -1,0 +1,134 @@
+.popular {
+  background: #ffffff;
+  padding: 32px 0 56px;
+}
+
+.popular-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.popular-title {
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  color: #1c1c1c;
+  margin: 0 0 36px;
+}
+
+.popular-title span {
+  color: #f5a300;
+}
+
+.popular-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.popular-item {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.popular-item.is-featured {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1);
+  transform: translateY(-6px);
+}
+
+.popular-image-wrap {
+  width: 100%;
+  height: 190px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.popular-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.popular-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.popular-meta h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1c1c1c;
+  margin: 0 0 6px;
+}
+
+.popular-stars {
+  display: inline-flex;
+  gap: 3px;
+  color: #f5a300;
+  font-size: 10px;
+}
+
+.popular-price-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.popular-order-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: #f5a300;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.popular-price {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1c1c1c;
+}
+
+.popular-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.popular-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid #f5a300;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.popular-dot.is-active {
+  background: #f5a300;
+}
+
+@media (max-width: 860px) {
+  .popular-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .popular-item.is-featured {
+    transform: none;
+  }
+}
