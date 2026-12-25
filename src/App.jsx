@@ -4,17 +4,18 @@ import Hero from './components/Hero/Hero';
 import About from './components/About/About';
 import PopularFood from './components/PopularFood/PopularFood';
 import WhyChoose from './components/WhyChoose/WhyChoose';
-import CustomersSay from './components/CustomersSay/CustomersSay';
+import LandingAbout from './components/LandingAbout/LandingAbout';
+import LandingVisit from './components/LandingVisit/LandingVisit';
 import Footer from './components/Footer/Footer';
 import CartPage from './pages/CartPage';
 import ReservationPage from './pages/ReservationPage';
-import AboutPage from './pages/AboutPage';
 import BookTablePage from './pages/BookTablePage';
 import BookPhotoshootPage from './pages/BookPhotoshootPage';
+import EventsPage from './pages/EventsPage';
 import ContactPage from './pages/ContactPage';
 import SearchPage from './pages/SearchPage';
+import AboutPage from './pages/AboutPage';
 import MenuPage from './pages/MenuPage';
-import EventsPage from './pages/EventsPage';
 
 function HomePage() {
   return (
@@ -23,7 +24,8 @@ function HomePage() {
       <About />
       <PopularFood />
       <WhyChoose />
-      <CustomersSay />
+      <LandingAbout />
+      <LandingVisit />
     </>
   );
 }
@@ -37,7 +39,6 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/menu" element={<MenuPage />} />
-          <Route path="/testimonials" element={<CustomersSay />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/reserve" element={<ReservationPage />} />
           <Route path="/book" element={<BookTablePage />} />

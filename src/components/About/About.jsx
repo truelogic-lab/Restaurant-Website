@@ -9,7 +9,7 @@ export default function About() {
         <div className="about-visual">
           <div className="about-block" aria-hidden="true" />
           <div className="about-plate">
-            <img src={foodAbout} alt="Freshly prepared garden dish" />
+            <img src={foodAbout} alt="Freshly prepared kitchen dish" />
           </div>
         </div>
 
@@ -18,13 +18,12 @@ export default function About() {
             About <span>Us</span>
           </h2>
           <p className="about-lead">
-            Keep healthy food readily available. When you get hungry, you’re
-            more likely to eat the first thing you see on the counter. Keep
-            healthy food readily available. When you get hungry, you’re more
-            likely to eat the first thing you see on the counter. Keep healthy
-            food readily available
+            Botanico Kitchen is a neighbourhood restaurant in Ilulla, Eldoret,
+            serving wood-fired pizzas, seasonal plates, fresh juices and
+            coffee. Everything is prepared to order from local produce, and
+            tables are open every day from 9:00 AM to 6:00 PM.
           </p>
-          <Link to="/menu" className="about-btn">
+          <Link to="/about" className="about-btn">
             View More
           </Link>
         </div>

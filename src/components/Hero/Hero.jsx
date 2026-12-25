@@ -16,8 +16,8 @@ export default function Hero() {
             Delicious <span>Food</span>
           </h1>
           <p className="hero-lead">
-            Keep it easy with these simple but delicious recipes. From
-            make-ahead lunches and midweek meals to fuss-free sides.
+            Freshly prepared plates, wood-fired pizza and cold drinks served
+            daily in Ilulla, Eldoret. Dine in, collect or order delivery.
           </p>
           <Link to="/menu" className="hero-btn">
             See Menu
@@ -30,7 +30,7 @@ export default function Hero() {
             <img src={foodMain} alt="Signature grilled platter" />
           </div>
           <div className="hero-plate hero-plate-top">
-            <img src={foodSide} alt="Bowl of fresh herbs and vegetables" />
+            <img src={foodSide} alt="Fresh bowl of vegetables" />
           </div>
           <div className="hero-plate hero-plate-bottom">
             <img src={foodSideTwo} alt="Garden salad plate" />
