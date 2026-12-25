@@ -7,7 +7,7 @@ export default function Footer() {
     <footer id="contact" className="footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <span className="footer-logo-mark">P</span>
+          <span className="footer-logo-mark">B</span>
           <span className="footer-logo-text">Botanico Kitchen</span>
         </div>
 
@@ -21,7 +21,7 @@ export default function Footer() {
         <div className="footer-col">
           <h3>Contact us</h3>
           <p>Ilulla, Eldoret, Kenya</p>
-          <p>+254 700 000 000</p>
+          <p>+254 136 726 609</p>
           <p>hello@botanico.co.ke</p>
         </div>
 

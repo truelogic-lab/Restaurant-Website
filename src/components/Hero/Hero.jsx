@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import foodMain from '../../assets/food-1.jpg';
 import foodSide from '../../assets/food-2.jpg';
 import foodSideTwo from '../../assets/food-3.jpg';
@@ -18,9 +19,9 @@ export default function Hero() {
             Keep it easy with these simple but delicious recipes. From
             make-ahead lunches and midweek meals to fuss-free sides.
           </p>
-          <a href="#menu" className="hero-btn">
+          <Link to="/menu" className="hero-btn">
             See Menu
-          </a>
+          </Link>
         </div>
 
         <div className="hero-visual">

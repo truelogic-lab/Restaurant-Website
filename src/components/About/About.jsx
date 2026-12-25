@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import foodAbout from '../../assets/food-2.jpg';
 import './About.css';
 
@@ -23,9 +24,9 @@ export default function About() {
             likely to eat the first thing you see on the counter. Keep healthy
             food readily available
           </p>
-          <a href="#menu" className="about-btn">
+          <Link to="/menu" className="about-btn">
             View More
-          </a>
+          </Link>
         </div>
       </div>
     </section>

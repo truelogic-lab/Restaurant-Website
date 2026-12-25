@@ -1,64 +1,77 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faMinus,
   faPlus,
   faXmark,
-  faArrowLeft
+  faTruckFast,
+  faStore,
+  faCheck
 } from '@fortawesome/free-solid-svg-icons';
 import { useCart } from '../context/CartContext';
+import foodOne from '../assets/food-1.jpg';
+import foodTwo from '../assets/food-2.jpg';
+import foodThree from '../assets/food-3.jpg';
 import './CartPage.css';
 
 const formatPrice = (value) => `$${value.toFixed(1)}`;
 
 const sampleFoods = [
-  {
-    id: 'breakfast',
-    name: 'Breakfast food',
-    price: '$120.4',
-    priceValue: 120.4,
-    image: new URL('../assets/food-1.jpg', import.meta.url).href
-  },
-  {
-    id: 'lunch',
-    name: 'Lunch food',
-    price: '$220.4',
-    priceValue: 220.4,
-    image: new URL('../assets/food-2.jpg', import.meta.url).href
-  },
-  {
-    id: 'dinner',
-    name: 'Dinner food',
-    price: '$220.4',
-    priceValue: 220.4,
-    image: new URL('../assets/food-3.jpg', import.meta.url).href
-  }
+  { id: 'breakfast', name: 'Breakfast food', price: '$120.4', priceValue: 120.4, image: foodOne },
+  { id: 'lunch', name: 'Lunch food', price: '$220.4', priceValue: 220.4, image: foodTwo },
+  { id: 'dinner', name: 'Dinner food', price: '$220.4', priceValue: 220.4, image: foodThree }
 ];
 
 export default function CartPage() {
-  const { cartLines, totalItems, totalCost, setLineQuantity, removeLine, clearCart, addToCart } = useCart();
+  const {
+    cartLines,
+    totalItems,
+    totalCost,
+    setLineQuantity,
+    removeLine,
+    clearCart,
+    addToCart
+  } = useCart();
+
+  const [fulfilment, setFulfilment] = useState('collection');
+  const [note, setNote] = useState('');
   const [placed, setPlaced] = useState(false);
+
+  const deliveryFee = fulfilment === 'delivery' && cartLines.length > 0 ? 2.5 : 0;
+  const grandTotal = totalCost + deliveryFee;
 
   const placeOrder = () => {
     if (cartLines.length === 0) return;
     setPlaced(true);
     clearCart();
+    setNote('');
   };
 
   if (placed) {
     return (
       <section className="cart">
         <div className="cart-inner">
-          <h1 className="cart-title">
-            Order <span>Confirmed</span>
-          </h1>
-          <p className="cart-lead">
-            Thank you for ordering with Botanico Kitchen. Your meal is being
-            prepared and will be ready shortly.
-          </p>
-          <a href="/" className="cart-primary">
-            Back to home
-          </a>
+          <div className="cart-confirm">
+            <p className="cart-confirm-mark" aria-hidden="true">
+              <FontAwesomeIcon icon={faCheck} />
+            </p>
+            <h1 className="cart-title">
+              Order <span>Confirmed</span>
+            </h1>
+            <p className="cart-lead">
+              Thank you for ordering with Botanico Kitchen. Your meal is being
+              prepared and will be ready shortly.
+            </p>
+            <div className="cart-confirm-actions">
+              <Link to="/menu" className="cart-secondary">
+                Order more
+              </Link>
+              <Link to="/" className="cart-primary">
+                Back to home
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     );
@@ -69,6 +82,7 @@ export default function CartPage() {
       <div className="cart-inner">
         <div className="cart-header">
           <div>
+            <p className="cart-eyebrow">Review order</p>
             <h1 className="cart-title">
               Your <span>Cart</span>
             </h1>
@@ -78,10 +92,9 @@ export default function CartPage() {
                 : `${totalItems} ${totalItems === 1 ? 'item' : 'items'} ready to order.`}
             </p>
           </div>
-          <a href="/" className="cart-back">
-            <FontAwesomeIcon icon={faArrowLeft} />
+          <Link to="/" className="cart-back">
             Back to menu
-          </a>
+          </Link>
         </div>
 
         {cartLines.length === 0 ? (
@@ -118,6 +131,11 @@ export default function CartPage() {
                     <p className="cart-line-unit">
                       {formatPrice(line.priceValue)} each
                     </p>
+                    {line.instructions && (
+                      <p className="cart-line-note">
+                        Note: {line.instructions}
+                      </p>
+                    )}
                     <div className="cart-line-actions">
                       <div className="cart-quantity">
                         <button
@@ -152,18 +170,63 @@ export default function CartPage() {
 
             <aside className="cart-summary">
               <h2 className="cart-summary-title">Order Summary</h2>
+
+              <div className="cart-fulfil" role="group" aria-label="Fulfilment option">
+                <button
+                  type="button"
+                  className={`cart-fulfil-option${fulfilment === 'collection' ? ' is-active' : ''}`}
+                  onClick={() => setFulfilment('collection')}
+                >
+                  <FontAwesomeIcon icon={faStore} />
+                  <span>
+                    <strong>Collection</strong>
+                    <em>Pick up at Ilulla</em>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className={`cart-fulfil-option${fulfilment === 'delivery' ? ' is-active' : ''}`}
+                  onClick={() => setFulfilment('delivery')}
+                >
+                  <FontAwesomeIcon icon={faTruckFast} />
+                  <span>
+                    <strong>Delivery</strong>
+                    <em>Within Eldoret</em>
+                  </span>
+                </button>
+              </div>
+
+              <label className="cart-note-field">
+                Order note (optional)
+                <textarea
+                  rows={2}
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  placeholder="Allergies, cutlery, timing."
+                  maxLength={160}
+                />
+              </label>
+
               <dl className="cart-summary-list">
                 <div>
                   <dt>Items</dt>
                   <dd>{totalItems}</dd>
                 </div>
                 <div>
-                  <dt>Delivery</dt>
-                  <dd>Free</dd>
+                  <dt>Subtotal</dt>
+                  <dd>{formatPrice(totalCost)}</dd>
+                </div>
+                <div>
+                  <dt>{fulfilment === 'delivery' ? 'Delivery' : 'Collection'}</dt>
+                  <dd>
+                    {fulfilment === 'delivery'
+                      ? formatPrice(deliveryFee)
+                      : 'Free'}
+                  </dd>
                 </div>
                 <div className="cart-summary-total">
                   <dt>Total</dt>
-                  <dd>{formatPrice(totalCost)}</dd>
+                  <dd>{formatPrice(grandTotal)}</dd>
                 </div>
               </dl>
 

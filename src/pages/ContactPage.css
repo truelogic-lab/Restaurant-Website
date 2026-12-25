@@ -1,0 +1,397 @@
+.contact {
+  background: #ffffff;
+  color: #1c1c1c;
+  font-family: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+  padding: 48px 0 80px;
+}
+
+.contact-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.contact-intro {
+  max-width: 600px;
+  margin-bottom: 40px;
+}
+
+.contact-title {
+  font-size: clamp(26px, 3.4vw, 36px);
+  line-height: 1.15;
+  font-weight: 700;
+  color: #1c1c1c;
+  margin: 0 0 12px;
+}
+
+.contact-title span {
+  color: #f5a300;
+}
+
+.contact-lead {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #555555;
+  margin: 0;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.contact-info {
+  background: #f5a300;
+  color: #ffffff;
+  padding: 32px 28px;
+  border-radius: 14px;
+}
+
+.contact-info-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.contact-info-lead {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #fff6e2;
+  margin: 0 0 24px;
+}
+
+.contact-list {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.contact-icon-wrap {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.contact-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff6e2;
+  margin-bottom: 2px;
+}
+
+.contact-value {
+  font-size: 13.5px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.contact-value:hover {
+  text-decoration: underline;
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.contact-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.contact-action svg {
+  font-size: 15px;
+}
+
+.contact-action-whatsapp {
+  background: #ffffff;
+  color: #1c1c1c;
+}
+
+.contact-action-whatsapp svg {
+  color: #25d366;
+}
+
+.contact-action-whatsapp:hover {
+  background: #f4f4f4;
+}
+
+.contact-action-call {
+  background: #1c1c1c;
+  color: #ffffff;
+}
+
+.contact-action-call:hover {
+  background: #333333;
+}
+
+.contact-hours {
+  margin: 0;
+  padding: 18px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-hours dt {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff6e2;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.contact-hours dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.contact-main {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555555;
+}
+
+.contact-field input,
+.contact-field textarea {
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #1c1c1c;
+  background: #ffffff;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  padding: 0 12px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s ease;
+}
+
+.contact-field input {
+  height: 42px;
+}
+
+.contact-field textarea {
+  padding: 12px;
+  resize: vertical;
+  line-height: 1.55;
+  min-height: 110px;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+  border-color: #f5a300;
+}
+
+.contact-error {
+  font-size: 13px;
+  color: #c63c3c;
+  margin: 0;
+}
+
+.contact-submit {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 26px;
+  background: #f5a300;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.contact-submit:hover {
+  background: #d98f00;
+}
+
+.contact-sent {
+  padding: 12px 0;
+}
+
+.contact-sent-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin: 0 0 14px;
+  border-radius: 50%;
+  background: #fff4dd;
+  color: #f5a300;
+  font-size: 15px;
+}
+
+.contact-sent-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.contact-sent-lead {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #555555;
+  margin: 0 0 18px;
+  max-width: 460px;
+}
+
+.contact-social-block {
+  padding-top: 28px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.contact-social-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1c1c1c;
+  margin: 0 0 6px;
+}
+
+.contact-social-lead {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #555555;
+  margin: 0 0 16px;
+}
+
+.contact-social-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.contact-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid #e2e2e2;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1c1c1c;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.contact-social-link svg {
+  font-size: 14px;
+}
+
+.contact-social-whatsapp svg { color: #25d366; }
+.contact-social-telegram svg { color: #229ed9; }
+.contact-social-facebook svg { color: #1877f2; }
+.contact-social-instagram svg { color: #e1306c; }
+.contact-social-tiktok svg { color: #111111; }
+
+.contact-social-link:hover {
+  border-color: #f5a300;
+}
+
+.contact-social-whatsapp:hover { background: #e9f9ef; border-color: #25d366; }
+.contact-social-telegram:hover { background: #e8f5fb; border-color: #229ed9; }
+.contact-social-facebook:hover { background: #e8f1fd; border-color: #1877f2; }
+.contact-social-instagram:hover { background: #fdecf3; border-color: #e1306c; }
+.contact-social-tiktok:hover { background: #f2f2f2; border-color: #111111; }
+
+@media (max-width: 900px) {
+  .contact {
+    padding: 36px 0 64px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .contact {
+    padding: 28px 0 48px;
+  }
+
+  .contact-inner {
+    padding: 0 16px;
+  }
+
+  .contact-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-submit {
+    width: 100%;
+    justify-content: center;
+  }
+}
