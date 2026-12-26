@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -40,11 +40,29 @@ export default function AdminPage() {
     updateSettings,
     addMenuCategory,
     addPlantCategory,
-    resetCatalog
+    resetCatalog,
+    loading: catalogLoading,
+    error: catalogError
   } = useCatalog();
   const { user, logout } = useAuth();
 
   const [tab, setTab] = useState('menu');
+
+  useEffect(() => {
+    setMenuDraft((current) => ({
+      ...current,
+      category: current.category || menuCategories[0] || ''
+    }));
+
+    setPlantDraft((current) => ({
+      ...current,
+      category: current.category || plantCategories[0] || ''
+    }));
+
+    setSettingsDraft(settings);
+  }, [menuCategories, plantCategories, settings]);
+
+
 
   const [menuDraft, setMenuDraft] = useState({
     name: '',
@@ -206,17 +224,22 @@ export default function AdminPage() {
             <button
               type="button"
               className="admin-reset"
-              onClick={() => {
-                if (window.confirm('Reset catalog to default sample data?')) {
-                  resetCatalog();
-                }
-              }}
+              onClick={resetCatalog}
+              disabled={catalogLoading}
             >
               <FontAwesomeIcon icon={faRotateLeft} />
-              Reset defaults
+              Refresh catalogue
             </button>
           </div>
         </div>
+
+        {catalogError && (
+          <p role="alert" className="admin-error">{catalogError}</p>
+        )}
+
+        {catalogLoading && (
+          <p role="status">Loading catalogue from database…</p>
+        )}
 
         <div className="admin-nav-row">
           <Link to="/admin" className="admin-nav-link is-current">Dashboard</Link>
