@@ -28,8 +28,18 @@ export default function MenuPage() {
     apiGet('/api/public/menu')
       .then((data) => {
         if (cancelled) return;
-        setItems(data.items || []);
-        setCategories(['All', ...(data.categories || []).map((c) => c.name)]);
+        const menuItems = Array.isArray(data?.items)
+          ? data.items.filter((item) => item && typeof item === 'object')
+          : [];
+
+        const menuCategories = Array.isArray(data?.categories)
+          ? data.categories
+              .filter((category) => category && typeof category.name === 'string' && category.name.trim())
+              .map((category) => category.name.trim())
+          : [];
+
+        setItems(menuItems);
+        setCategories(['All', ...new Set(menuCategories)]);
       })
       .catch((err) => {
         if (!cancelled) setError(err.message || 'Could not load menu');
@@ -49,9 +59,9 @@ export default function MenuPage() {
       if (!inCategory) return false;
       if (!q) return true;
       return (
-        item.name.toLowerCase().includes(q) ||
-        (item.description || '').toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q)
+        String(item.name || '').toLowerCase().includes(q) ||
+        String(item.description || '').toLowerCase().includes(q) ||
+        String(item.category || '').toLowerCase().includes(q)
       );
     });
   }, [items, activeCategory, search]);
@@ -156,11 +166,11 @@ export default function MenuPage() {
                 <article key={item.id} className="menu-item">
                   <div className="menu-item-media">
                     <img src={resolveImage(item.image, index)} alt={item.name} loading="lazy" />
-                    <span className="menu-item-category">{item.category}</span>
+                    <span className="menu-item-category">{item.category || 'Menu'}</span>
                   </div>
                   <div className="menu-item-body">
                     <div className="menu-item-top">
-                      <h2 className="menu-item-name">{item.name}</h2>
+                      <h2 className="menu-item-name">{item.name || 'Untitled item'}</h2>
                       <span className="menu-item-price">{formatKes(item.price)}</span>
                     </div>
                     <div className="menu-item-rating" aria-label="Rated 5 out of 5">
@@ -172,7 +182,7 @@ export default function MenuPage() {
                         />
                       ))}
                     </div>
-                    <p className="menu-item-desc">{item.description}</p>
+                    <p className="menu-item-desc">{item.description || ''}</p>
 
                     {noteOpen && (
                       <textarea
