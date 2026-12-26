@@ -34,7 +34,7 @@ export default function PlantshopPage() {
     apiGet('/api/public/plants')
       .then((data) => {
         if (cancelled) return;
-        setProducts(data.products || []);
+        setProducts(Array.isArray(data?.products) ? data.products : []);
       })
       .catch((err) => {
         if (!cancelled) setError(err.message || 'Could not load plants');

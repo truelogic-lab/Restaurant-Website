@@ -21,7 +21,7 @@ export default function PopularFood() {
     apiGet('/api/public/menu')
       .then(data => {
         if (!active) return;
-        setItems((data.items || []).filter(item => item.featured).slice(0, 3));
+        setItems((Array.isArray(data?.items) ? data.items : []).filter(item => item.featured).slice(0, 3));
       })
       .catch(err => {
         if (active) setError(err.message || 'Could not load popular food');
