@@ -73,6 +73,8 @@ export default function MenuPage() {
     addToCart(
       {
         id: `menu-${item.id}`,
+        productId: item.id,
+        productType: 'menu',
         name: item.name,
         price: formatKes(item.price),
         priceValue: Number(item.price),

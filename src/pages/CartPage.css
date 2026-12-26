@@ -457,3 +457,26 @@
     grid-template-columns: 1fr;
   }
 }
+
+.cart-note-field input {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 10px;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  background: #fff;
+  color: #1c1c1c;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.cart-note-field input:focus,
+.cart-note-field textarea:focus {
+  border-color: #f5a300;
+}
+
+.cart-checkout:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

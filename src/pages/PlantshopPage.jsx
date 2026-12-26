@@ -77,6 +77,8 @@ export default function PlantshopPage() {
     addToCart(
       {
         id: `plant-${plant.id}`,
+        productId: plant.id,
+        productType: 'plant',
         name: plant.name,
         price: formatKes(plant.price),
         priceValue: Number(plant.price),
