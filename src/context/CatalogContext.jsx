@@ -95,18 +95,18 @@ export function CatalogProvider({ children }) {
         apiGet('/api/admin/settings', { auth: true })
       ]);
 
-      const plantProducts = plants.products || [];
+      const plantProducts = Array.isArray(plants?.products) ? plants.products : [];
 
       setCatalog({
-        menuCategories: (categories.categories || []).map((category) => category.name),
+        menuCategories: (Array.isArray(categories?.categories) ? categories.categories : []).map((category) => category.name),
         plantCategories: [
           ...new Set(plantProducts.map((plant) => plant.category).filter(Boolean))
         ],
-        menuItems: menu.items || [],
+        menuItems: Array.isArray(menu?.items) ? menu.items : [],
         plantProducts,
         settings: {
           ...defaultSettings,
-          ...readSettings(settings.settings)
+          ...readSettings(settings?.settings || {})
         }
       });
     } catch (err) {
