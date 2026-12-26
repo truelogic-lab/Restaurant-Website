@@ -18,34 +18,70 @@ const loginSpec = {
 
 export default wrapHandler(
   async (req, res) => {
-    if (!isDbConfigured()) return badRequest(res, 'Database is not configured');
+    if (!isDbConfigured()) {
+      return badRequest(res, 'Database is not configured');
+    }
+
     const body = await readJsonBody(req);
     const { cleaned, errors } = validateFields(body, loginSpec);
-    if (errors.length) return badRequest(res, errors.join('; '));
 
-    const sql = getSql();
+    if (errors.length) {
+      return badRequest(res, errors.join('; '));
+    }
+
     try {
+      const secret = getAuthSecret();
+      const sql = getSql();
+
       const rows = await sql`
         SELECT id, full_name AS name, email, phone, role, password_hash, is_active
-        FROM users WHERE email = ${cleaned.email}
+        FROM users
+        WHERE lower(email) = ${cleaned.email}
+        LIMIT 1
       `;
-      if (rows.length === 0) return unauthorized(res, 'Invalid email or password');
+
+      if (!rows.length) {
+        return unauthorized(res, 'Invalid email or password');
+      }
+
       const user = rows[0];
-      if (!user.is_active) return unauthorized(res, 'Account disabled');
+
+      if (!user.is_active) {
+        return unauthorized(res, 'Account disabled');
+      }
+
       if (!verifyPassword(cleaned.password, user.password_hash)) {
         return unauthorized(res, 'Invalid email or password');
       }
 
-      await sql`UPDATE users SET last_login_at = now() WHERE id = ${user.id}`;
-      const token = signToken({ id: user.id, email: user.email, role: user.role }, getAuthSecret());
+      await sql`
+        UPDATE users
+        SET last_login_at = now()
+        WHERE id = ${user.id}
+      `;
+
+      const token = signToken(
+        { id: user.id, email: user.email, role: user.role },
+        secret
+      );
+
       return ok(res, {
         token,
-        user: { id: user.id, name: user.name, email: user.email, phone: user.phone, role: user.role }
+        user: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          phone: user.phone,
+          role: user.role
+        }
       });
     } catch (err) {
       console.error('login failed', err);
-      return serverError(res, 'Could not log in');
+      return serverError(res, 'Login service is temporarily unavailable');
     }
   },
-  { methods: ['POST', 'OPTIONS'], rateLimit: { max: 10, windowMs: 60000, keyPrefix: 'login' } }
+  {
+    methods: ['POST', 'OPTIONS'],
+    rateLimit: { max: 10, windowMs: 60000, keyPrefix: 'login' }
+  }
 );
