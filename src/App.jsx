@@ -7,6 +7,7 @@ import WhyChoose from './components/WhyChoose/WhyChoose';
 import LandingAbout from './components/LandingAbout/LandingAbout';
 import LandingVisit from './components/LandingVisit/LandingVisit';
 import Footer from './components/Footer/Footer';
+import AdminLayout from './components/AdminLayout/AdminLayout';
 import CartPage from './pages/CartPage';
 import ReservationPage from './pages/ReservationPage';
 import BookTablePage from './pages/BookTablePage';
@@ -27,7 +28,6 @@ import AdminCustomersPage from './pages/admin/AdminCustomersPage';
 import AdminPaymentsPage from './pages/admin/AdminPaymentsPage';
 import AdminStaffPage from './pages/admin/AdminStaffPage';
 import AdminReportsPage from './pages/admin/AdminReportsPage';
-
 import { useAuth } from './context/AuthContext';
 
 function HomePage() {
@@ -43,32 +43,32 @@ function HomePage() {
   );
 }
 
-
-function ProtectedAdmin({ Component = AdminPage }) {
+function ProtectedAdmin() {
   const { loading, isAuthenticated, isAdmin } = useAuth();
-
   if (loading) {
     return (
-      <div style={{
-        padding: '64px 24px',
-        textAlign: 'center',
-        fontSize: '14px',
-        color: '#555'
-      }}>
+      <div style={{ padding: '64px 24px', textAlign: 'center', fontSize: '14px', color: '#555' }}>
         Checking session…
       </div>
     );
   }
-
-  if (!isAuthenticated || !isAdmin) {
-    return <Navigate to="/admin/login" replace />;
-  }
-
-  return <Component />;
+  if (!isAuthenticated || !isAdmin) return <Navigate to="/admin/login" replace />;
+  return <AdminLayout />;
 }
 
+function isAdminPath(pathname) {
+  return pathname === '/admin' || pathname.startsWith('/admin/');
+}
 
 export default function App() {
+  return (
+    <AppShell />
+  );
+}
+
+function AppShell() {
+  const location = window.location.pathname;
+  const adminRoute = isAdminPath(location);
   return (
     <>
       <Header />
@@ -86,18 +86,20 @@ export default function App() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/admin/login" element={<AdminLoginPage />} />
-          <Route path="/admin" element={<ProtectedAdmin />} />
-          <Route path="/admin/orders" element={<ProtectedAdmin Component={AdminOrdersPage} />} />
-          <Route path="/admin/reservations" element={<ProtectedAdmin Component={AdminReservationsPage} />} />
-          <Route path="/admin/photoshoots" element={<ProtectedAdmin Component={AdminPhotoshootsPage} />} />
-          <Route path="/admin/events" element={<ProtectedAdmin Component={AdminEventsPage} />} />
-          <Route path="/admin/customers" element={<ProtectedAdmin Component={AdminCustomersPage} />} />
-          <Route path="/admin/payments" element={<ProtectedAdmin Component={AdminPaymentsPage} />} />
-          <Route path="/admin/staff" element={<ProtectedAdmin Component={AdminStaffPage} />} />
-          <Route path="/admin/reports" element={<ProtectedAdmin Component={AdminReportsPage} />} />
+          <Route element={<ProtectedAdmin />}>
+            <Route path="/admin" element={<AdminPage />} />
+            <Route path="/admin/orders" element={<AdminOrdersPage />} />
+            <Route path="/admin/reservations" element={<AdminReservationsPage />} />
+            <Route path="/admin/photoshoots" element={<AdminPhotoshootsPage />} />
+            <Route path="/admin/events" element={<AdminEventsPage />} />
+            <Route path="/admin/customers" element={<AdminCustomersPage />} />
+            <Route path="/admin/payments" element={<AdminPaymentsPage />} />
+            <Route path="/admin/staff" element={<AdminStaffPage />} />
+            <Route path="/admin/reports" element={<AdminReportsPage />} />
+          </Route>
         </Routes>
       </main>
-      <Footer />
+      {!adminRoute && <Footer />}
     </>
   );
 }

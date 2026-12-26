@@ -1,5 +1,5 @@
-import { getSql, isDbConfigured } from '../_lib/db.js';
-import { badRequest, created, ok, readJsonBody, requireAuth, getAuthSecret, serverError, validateFields, wrapHandler } from '../_lib/security.js';
+import { getSql, isDbConfigured, getAuthSecret } from '../_lib/db.js';
+import { badRequest, created, ok, readJsonBody, requireAuth, serverError, validateFields, wrapHandler } from '../_lib/security.js';
 
 const categorySpec = {
   name: { type: 'string', min: 2, max: 80, required: true },

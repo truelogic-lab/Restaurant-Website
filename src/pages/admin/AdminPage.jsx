@@ -241,19 +241,7 @@ export default function AdminPage() {
           <p role="status">Loading catalogue from database…</p>
         )}
 
-        <div className="admin-nav-row">
-          <Link to="/admin" className="admin-nav-link is-current">Dashboard</Link>
-          <Link to="/admin/orders" className="admin-nav-link">Orders</Link>
-          <Link to="/admin/reservations" className="admin-nav-link">Reservations</Link>
-          <Link to="/admin/photoshoots" className="admin-nav-link">Photoshoots</Link>
-          <Link to="/admin/events" className="admin-nav-link">Events</Link>
-          <Link to="/admin/customers" className="admin-nav-link">Customers</Link>
-          <Link to="/admin/payments" className="admin-nav-link">Payments</Link>
-          <Link to="/admin/staff" className="admin-nav-link">Staff</Link>
-          <Link to="/admin/reports" className="admin-nav-link">Reports</Link>
-        </div>
-
-        <div className="admin-tabs" role="tablist">
+                <div className="admin-tabs" role="tablist">
           <button
             type="button"
             role="tab"

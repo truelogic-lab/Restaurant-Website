@@ -56,23 +56,10 @@ export default function AdminOrdersPage() {
             <button type="button" className="admin-secondary" onClick={load}>
               Refresh
             </button>
-            <Link to="/admin" className="admin-link">Dashboard</Link>
           </div>
         </div>
 
-        <div className="admin-nav-row">
-          <Link to="/admin" className="admin-nav-link">Dashboard</Link>
-          <Link to="/admin/orders" className="admin-nav-link">Orders</Link>
-          <Link to="/admin/reservations" className="admin-nav-link">Reservations</Link>
-          <Link to="/admin/photoshoots" className="admin-nav-link">Photoshoots</Link>
-          <Link to="/admin/events" className="admin-nav-link">Events</Link>
-          <Link to="/admin/customers" className="admin-nav-link">Customers</Link>
-          <Link to="/admin/payments" className="admin-nav-link">Payments</Link>
-          <Link to="/admin/staff" className="admin-nav-link">Staff</Link>
-          <Link to="/admin/reports" className="admin-nav-link">Reports</Link>
-        </div>
-
-        {error && <p className="admin-error" role="alert">{error}</p>}
+                {error && <p className="admin-error" role="alert">{error}</p>}
         {loading && <p className="admin-muted">Loading orders…</p>}
         {!loading && orders.length === 0 && (
           <p className="admin-muted">No orders yet. Orders placed on the site will appear here.</p>
