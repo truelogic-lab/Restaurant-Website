@@ -43,19 +43,30 @@ function HomePage() {
   );
 }
 
-function ProtectedAdmin() {
+
+function ProtectedAdmin({ Component = AdminPage }) {
   const { loading, isAuthenticated, isAdmin } = useAuth();
+
   if (loading) {
     return (
-      <div style={{ padding: '64px 24px', textAlign: 'center', fontSize: '14px', color: '#555' }}>
+      <div style={{
+        padding: '64px 24px',
+        textAlign: 'center',
+        fontSize: '14px',
+        color: '#555'
+      }}>
         Checking session…
       </div>
     );
   }
-  if (!isAuthenticated) return <Navigate to="/admin/login" replace />;
-  if (!isAdmin) return <Navigate to="/admin/login" replace />;
-  return <AdminPage />;
+
+  if (!isAuthenticated || !isAdmin) {
+    return <Navigate to="/admin/login" replace />;
+  }
+
+  return <Component />;
 }
+
 
 export default function App() {
   return (
