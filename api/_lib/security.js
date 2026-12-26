@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import crypto from 'node:crypto';
 
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '')
