@@ -11,7 +11,13 @@ import {
 
 export default wrapHandler(
   async (req, res) => {
-    const user = requireAuth(req, res, getAuthSecret(), ['admin', 'manager']);
+    const user = requireAuth(
+      req,
+      res,
+      getAuthSecret(),
+      ['admin', 'manager']
+    );
+
     if (!user) return;
 
     if (!isDbConfigured()) {
@@ -38,17 +44,22 @@ export default wrapHandler(
 
     if (req.method === 'POST') {
       const body = await readJsonBody(req);
-      const name = typeof body.name === 'string' ? body.name.trim() : '';
+      const name = typeof body?.name === 'string'
+        ? body.name.trim()
+        : '';
 
       if (name.length < 2 || name.length > 80) {
-        return badRequest(res, 'Category name must be between 2 and 80 characters');
+        return badRequest(
+          res,
+          'Category name must be between 2 and 80 characters'
+        );
       }
 
       const slug = name
         .toLowerCase()
         .normalize('NFKD')
         .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '');
+        .replace(/^-+|-+$/g, '');
 
       if (!slug) {
         return badRequest(res, 'Invalid category name');
@@ -58,19 +69,40 @@ export default wrapHandler(
         const inserted = await sql`
           INSERT INTO categories (name, slug)
           VALUES (${name}, ${slug})
-          ON CONFLICT (name) DO NOTHING
-          RETURNING id, name, slug
+          ON CONFLICT DO NOTHING
+          RETURNING id, name, slug, sort_order
         `;
 
-        const categories = inserted.length
-          ? inserted
-          : await sql`
-              SELECT id, name, slug
-              FROM categories
-              WHERE name = ${name}
-            `;
+        if (inserted.length) {
+          return created(res, { category: inserted[0] });
+        }
 
-        return created(res, { category: categories[0] });
+        const matches = await sql`
+          SELECT id, name, slug, sort_order
+          FROM categories
+          WHERE name = ${name} OR slug = ${slug}
+        `;
+
+        const sameName = matches.find(
+          (category) => category.name === name
+        );
+
+        if (sameName) {
+          return ok(res, { category: sameName });
+        }
+
+        const sameSlug = matches.find(
+          (category) => category.slug === slug
+        );
+
+        if (sameSlug) {
+          return badRequest(
+            res,
+            `This category name conflicts with the existing category "${sameSlug.name}". Choose a different name.`
+          );
+        }
+
+        return serverError(res, 'Could not resolve category creation');
       } catch (err) {
         console.error('admin category create failed', err);
         return serverError(res, 'Could not create category');
@@ -81,6 +113,10 @@ export default wrapHandler(
   },
   {
     methods: ['GET', 'POST', 'OPTIONS'],
-    rateLimit: { max: 60, windowMs: 60000, keyPrefix: 'admin-categories' }
+    rateLimit: {
+      max: 60,
+      windowMs: 60000,
+      keyPrefix: 'admin-categories'
+    }
   }
 );
